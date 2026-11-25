@@ -1,4 +1,4 @@
-# Laporan Praktikum Modul 5: Operation Geofront
+# Laporan Praktikum Modul 5
 
 **Komunikasi Data & Jaringan Komputer 2026 · Kelompok K-34**
 
