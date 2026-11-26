@@ -5,7 +5,7 @@
 | Nama                          | NRP          |
 | ----------------------------- | ------------ |
 | Muhammad Syadzili Abdul Muhyi | 5027251030   |
-| Bambang Nasarillah Kurniawan  | 590272251110 |
+| Bambang Nasarillah Kurniawan  | 50272251110 |
 
 
 ![Topologi Operation Geofront](Asset/Pasted%20image%2020261125204325.png)
