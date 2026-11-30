@@ -1,6 +1,6 @@
 #!/bin/sh
 # ============================================================================
-# verify13.sh — Verifikasi Soal 13 (Brankas Balthasar)
+# verify13.sh - Verifikasi Soal 13 (Brankas Balthasar)
 #   - Unit-01  (Pilot)     : nc 5000/5001 = sukses
 #   - Lilith               : nc 5000/5001 = DITOLAK SEKETIKA (connection refused)
 #   - Melchior (satu switch): nc 5000/5001 = DITOLAK SEKETIKA
@@ -29,18 +29,18 @@ cek() {
   rc=$?
   local dt=$(( $(date +%s) - t0 ))
   if [ "$harus" = "y" ]; then
-    if [ $rc -eq 0 ]; then echo "[PASS] $nm ke $BA:$port — sukses"; PASS=$((PASS+1)); return
-    else echo "[FAIL] $nm ke $BA:$port — harusnya sukses (rc=$rc)"; FAIL=$((FAIL+1)); return; fi
+    if [ $rc -eq 0 ]; then echo "[PASS] $nm ke $BA:$port, sukses"; PASS=$((PASS+1)); return
+    else echo "[FAIL] $nm ke $BA:$port, harusnya sukses (rc=$rc)"; FAIL=$((FAIL+1)); return; fi
   else
     if [ $rc -eq 1 ]; then
       if [ $dt -le 2 ]; then
-        echo "[PASS] $nm ke $BA:$port — DITOLAK SEKETIKA (${dt}s)"; PASS=$((PASS+1)); return
+        echo "[PASS] $nm ke $BA:$port, DITOLAK SEKETIKA (${dt}s)"; PASS=$((PASS+1)); return
       fi
-      echo "[FAIL] $nm ke $BA:$port — ditolak TAPI lambat (${dt}s, pakai DROP bukan REJECT)"
+      echo "[FAIL] $nm ke $BA:$port, ditolak TAPI lambat (${dt}s, pakai DROP bukan REJECT)"
     elif [ $rc -eq 0 ]; then
-      echo "[FAIL] $nm ke $BA:$port — HARUSNYA DITOLAK, malah sukses"
+      echo "[FAIL] $nm ke $BA:$port, HARUSNYA DITOLAK, malah sukses"
     else
-      echo "[FAIL] $nm ke $BA:$port — menggantung/timeout (rc=$rc) = di-DROP, bukan REJECT"
+      echo "[FAIL] $nm ke $BA:$port, menggantung/timeout (rc=$rc) = di-DROP, bukan REJECT"
     fi
   fi
   FAIL=$((FAIL+1))
@@ -53,7 +53,7 @@ if [ "$(hostname -s)" = "Unit-01" ]; then
 elif [ "$(hostname -s)" = "Lilith" ]; then
   cek "Lilith"   5000 n
   cek "Lilith"   5001 n
-elif [ "$(hostname -s)" = "Melchior" ]; then
+elif [ "$(hostname -s)" = "Magi-Melchior" ] || [ "$(hostname -s)" = "Melchior" ]; then
   cek "Melchior" 5000 n
   cek "Melchior" 5001 n
 else

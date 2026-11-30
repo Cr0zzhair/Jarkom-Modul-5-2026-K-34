@@ -1,6 +1,6 @@
 #!/bin/sh
 # ============================================================================
-# verify14.sh — Verifikasi Soal 14 (jam kunjungan Pen-Pen).
+# verify14.sh - Verifikasi Soal 14 (jam kunjungan Pen-Pen).
 # Jalankan di node masing-masing:  sh verify14.sh
 #   - Unit-01 (Pilot): ping ke Pen-Pen harus BERHASIL hanya pada jam PILOT
 #     (Senin-Jumat), di luar itu harus DITOLAK.
@@ -49,8 +49,12 @@ ping -c2 -W2 "$PP" >/dev/null 2>&1; RC=$?
 
 # --- harapan sesuai grup ---
 case "$(hostname -s)" in
-  Unit-01) HARUS=in_window "$PILOT_START" "$PILOT_STOP" && day_ok && HARUS=1 || HARUS=0; GRUP="Pilot" ;;
-  Lilith)  HARUS=in_window "$STAF_START" "$STAF_STOP" && HARUS=1 || HARUS=0; GRUP="Staf Geofront" ;;
+  Unit-01)
+    if in_window "$PILOT_START" "$PILOT_STOP" && day_ok; then HARUS=1; else HARUS=0; fi
+    GRUP="Pilot" ;;
+  Lilith)
+    if in_window "$STAF_START" "$STAF_STOP"; then HARUS=1; else HARUS=0; fi
+    GRUP="Staf Geofront" ;;
   Spy)     HARUS=0; GRUP="Terduga Dummy System (selalu ditolak)" ;;
   *) echo "Jalankan script ini di Unit-01, Lilith, atau Spy."; exit 1 ;;
 esac
@@ -58,11 +62,11 @@ esac
 if [ "$RC" -eq 0 ]; then HASIL=1; R="BERHASIL"; else HASIL=0; R="DITOLAK"; fi
 
 if [ "$HASIL" -eq "$HARUS" ]; then
-  echo "[PASS] $GRUP: ping $R — sesuai jadwal"
+  echo "[PASS] $GRUP: ping $R, sesuai jadwal"
   echo "=> Soal 14 ($(hostname -s)): PASS"
   exit 0
 else
-  echo "[FAIL] $GRUP: ping $R — TIDAK sesuai jadwal (harusnya $([ "$HARUS" = 1 ] && echo BERHASIL || echo DITOLAK))"
+  echo "[FAIL] $GRUP: ping $R, TIDAK sesuai jadwal (harusnya $([ "$HARUS" = 1 ] && echo BERHASIL || echo DITOLAK))"
   echo "=> Soal 14 ($(hostname -s)): FAIL"
   exit 1
 fi
